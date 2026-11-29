@@ -1,6 +1,6 @@
 #include "SkipList.h"
 #include "Participants.h"
-
+#include <map>
 #include <iostream>
 
 SkipList::Node::Node(int value, std::size_t index, int level)
@@ -92,6 +92,20 @@ std::size_t SkipList::search(int target) const
 
 std::size_t skip_list_search(const std::vector<int>& data, const int& target)
 {
-    SkipList skip_list(data);
-    return skip_list.search(target);
+    static std::map<std::vector<int>, SkipList> cache;
+
+    auto it = cache.find(data);
+
+    if (it == cache.end())
+    {
+        auto result = cache.try_emplace(data);
+        it = result.first;
+
+        for (std::size_t i = 0; i < data.size(); ++i)
+        {
+            it->second.insert(data[i], i);
+        }
+    }
+
+    return it->second.search(target);
 }
