@@ -140,7 +140,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Exponential.cpp" />
     <ClCompile Include="..\main.cpp" />
+    <ClCompile Include="..\SkipList.cpp" />
+    <ClCompile Include="..\Ternary.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\DataSetRegister.h" />
