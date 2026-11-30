@@ -39,7 +39,7 @@ static string dataset = "";
 static vector<string> logs;
 
 template <typename T>
-void Run(string method_name, Participant<T> p, const vector<T>& data, const T& target)
+void Run(string method_name, Participant<T> p, const vector<T> data, const T target)
 {
     auto start = chrono::system_clock::now();
     size_t res = p(data, target);
@@ -50,7 +50,7 @@ void Run(string method_name, Participant<T> p, const vector<T>& data, const T& t
     bool get_res = (res != NOT_FOUND) && (res < data.size() && data[res] == target);
 
     ostringstream oss{};
-    oss << "\"" << left << setw(18) << dataset << "\" "
+    oss << "  " << left << setw(18) << dataset << "  "
         << left << setw(10) << data.size() << "  "
         << left << setw(20) << team << "  "
         << left << setw(25) << ParseName(method_name) << "  "
@@ -61,13 +61,14 @@ void Run(string method_name, Participant<T> p, const vector<T>& data, const T& t
 
 int main()
 {
-    cout << endl << "**************INTEGER SEARCH RACE**************" << endl << endl;
+    cout << endl << "________--------------**************INTEGER SEARCH RACE**************--------------________" << endl << endl;
 
-    cout << "\"" << left << setw(18) << "Dataset" << "\" "
+    cout << "  " << left << setw(18) << "Dataset" << "  "
         << left << setw(10) << "Size" << "  "
-        << left << setw(20) << "Team" << "  "
+        << left << setw(20) << "Dev" << "  "
         << left << setw(25) << "Method" << "  "
         << left << setw(12) << "Time (ns)" << endl;
+    cout << "_________________________________________________________________________________________________" << endl;
 
     auto DataSets = GenerateDataSets();
     while (!DataSets.empty())
@@ -79,17 +80,17 @@ int main()
         if (data.empty()) { DataSets.pop(); continue; }
         const int target = ds.target;
 
-        team = "Skip List";
+        team = "Moskovsky";
         RUN(skip_list_search);
-        team = "Interpolation Search";
+        team = "Govorukhina";
         RUN(interpolation_search);
-        team = "Ternary Search";
+        team = "Tokhchukova";
 		RUN(ternary_search);
-        team = "Hash Table Method";
+        team = "Ursulenko";
         RUN(hash_search);
-        team = "Exponential Search";
+        team = "Simagin";
         RUN(exponential_search);
-        team = "Jump Search";
+        team = "Milingert";
         RUN(jump_search);
         DataSets.pop();
     }

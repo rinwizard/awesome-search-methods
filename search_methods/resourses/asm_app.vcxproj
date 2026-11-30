@@ -141,6 +141,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\Exponential.cpp" />
+    <ClCompile Include="..\HashTable.cpp" />
+    <ClCompile Include="..\Interpolationsearch.cpp" />
     <ClCompile Include="..\main.cpp" />
     <ClCompile Include="..\SkipList.cpp" />
     <ClCompile Include="..\Ternary.cpp" />
