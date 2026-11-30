@@ -1,6 +1,6 @@
-  100 int sorted      100         Moskovsky             skip list search           2975200     
-  100 int sorted      100         Govorukhina           interpolation search       900         
-  100 int sorted      100         Tokhchukova           ternary search             300         
-  100 int sorted      100         Ursulenko             hash search                226200      
-  100 int sorted      100         Simagin               exponential search         800         
-  100 int sorted      100         Milingert             jump search                5300        
+  Skip Worst (1M)     1000000     Moskovsky             skip list search           5413603100  
+  Skip Worst (1M)     1000000     Moskovsky             skip list search           1499300     
+  Skip Avg (100000)   100000      Moskovsky             skip list search           362873000   
+  Skip Avg (100000)   100000      Moskovsky             skip list search           179700      
+  Skip Best (10000)   10000       Moskovsky             skip list search           27695900    
+  Skip Best (10000)   10000       Moskovsky             skip list search           21300       

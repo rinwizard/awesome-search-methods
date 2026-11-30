@@ -82,16 +82,16 @@ int main()
 
         team = "Moskovsky";
         RUN(skip_list_search);
-        team = "Govorukhina";
-        RUN(interpolation_search);
-        team = "Tokhchukova";
-		RUN(ternary_search);
-        team = "Ursulenko";
-        RUN(hash_search);
-        team = "Simagin";
-        RUN(exponential_search);
-        team = "Milingert";
-        RUN(jump_search);
+        //team = "Govorukhina";
+        //RUN(interpolation_search);
+  //      team = "Tokhchukova";
+		//RUN(ternary_search);
+  //      team = "Ursulenko";
+  //      RUN(hash_search);
+  //      team = "Simagin";
+  //      RUN(exponential_search);
+  //      team = "Milingert";
+  //      RUN(jump_search);
         DataSets.pop();
     }
 
