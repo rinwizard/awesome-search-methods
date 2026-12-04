@@ -15,7 +15,7 @@ struct DataSet
 
 std::vector<int> ReadFile(const std::string path)
 {
-	std::ifstream fin(path);
+	std::ifstream fin("../" + path);
 	if (!fin)
 		return {}; // error
 	std::vector<int> v;
@@ -24,7 +24,7 @@ std::vector<int> ReadFile(const std::string path)
 	while (fin >> x)
 		v.push_back(x);
 	return v;
-}
+	}	
 
 std::stack<DataSet<int>>  GenerateDataSets(){
 	std::stack<DataSet<int>> datastack;

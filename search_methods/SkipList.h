@@ -1,13 +1,14 @@
 #pragma once
 
-#include <vector>
+#include <array>
 #include <cstddef>
-#include <random>
 #include <memory>
+#include <random>
+#include <vector>
 
 class SkipList {
 private:
-    int maxlevel = 16;
+    static constexpr int maxlevel = 16;
 
     struct Node {
         int value;
@@ -17,7 +18,7 @@ private:
         Node(int value, std::size_t index, int level);
     };
 
-    Node* head;
+    std::unique_ptr<Node> head;
 
     std::vector<std::unique_ptr<Node>> nodes;
 

@@ -11,7 +11,7 @@ SkipList::Node::Node(int value, std::size_t index, int level)
 }
 
 SkipList::SkipList()
-    : head(new Node(0, 0, maxlevel)),
+    : head(std::make_unique<Node>(0, 0, maxlevel)),
     generator(std::random_device{}()),
     coin(0, 1)
 {
@@ -20,6 +20,8 @@ SkipList::SkipList()
 SkipList::SkipList(const std::vector<int>& data)
     : SkipList()
 {
+    nodes.reserve(data.size());
+
     for (std::size_t i = 0; i < data.size(); ++i)
     {
         insert(data[i], i);
@@ -40,8 +42,8 @@ int SkipList::randomLevel()
 
 void SkipList::insert(int value, std::size_t index)
 {
-    std::vector<Node*> update(maxlevel);
-    Node* current = head;
+    std::array<Node*, maxlevel> update{};
+    Node* current = head.get();
 
     for (int i = maxlevel - 1; i >= 0; --i)
     {
@@ -56,20 +58,23 @@ void SkipList::insert(int value, std::size_t index)
 
     int level = randomLevel();
 
-    Node* newNode = new Node(value, index, level);
+    // Сначала создаём узел и отдаём владение вектору nodes.
+    // Если что-то бросит исключение здесь, список ещё не тронут.
+    auto owned = std::make_unique<Node>(value, index, level);
+    Node* newNode = owned.get();
+    nodes.push_back(std::move(owned));
 
+    // Перелинковка: дальше исключений нет
     for (int i = 0; i < level; ++i)
     {
         newNode->next[i] = update[i]->next[i];
         update[i]->next[i] = newNode;
     }
-
-    nodes.emplace_back(newNode);
 }
 
 std::size_t SkipList::search(int target) const
 {
-    Node* current = head;
+    const Node* current = head.get();
 
     for (int i = maxlevel - 1; i >= 0; --i)
     {
@@ -98,13 +103,9 @@ std::size_t skip_list_search(const std::vector<int>& data, const int& target)
 
     if (it == cache.end())
     {
-        auto result = cache.try_emplace(data);
-        it = result.first;
-
-        for (std::size_t i = 0; i < data.size(); ++i)
-        {
-            it->second.insert(data[i], i);
-        }
+        // Строим список целиком до помещения в кэш:
+        // при исключении в кэше не останется неполной записи.
+        it = cache.emplace(data, SkipList(data)).first;
     }
 
     return it->second.search(target);
