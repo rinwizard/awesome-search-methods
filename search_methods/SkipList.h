@@ -1,40 +1,36 @@
 #pragma once
 
-#include <array>
 #include <cstddef>
-#include <memory>
-#include <random>
+#include <forward_list>
 #include <vector>
 
 class SkipList {
-private:
-    static constexpr int maxlevel = 16;
-
-    struct Node {
-        int value;
-        std::size_t index;
-        std::vector<Node*> next;
-
-        Node(int value, std::size_t index, int level);
-    };
-
-    std::unique_ptr<Node> head;
-
-    std::vector<std::unique_ptr<Node>> nodes;
-
-    std::mt19937 generator;
-    std::uniform_int_distribution<int> coin;
-
-    int randomLevel();
-
 public:
-    SkipList();
+    static constexpr std::size_t NOT_FOUND = static_cast<std::size_t>(-1);
 
+    SkipList() = default;
     explicit SkipList(const std::vector<int>& data);
-
-    void insert(int value, std::size_t index);
+    SkipList(const SkipList&) = delete;
+    SkipList& operator=(const SkipList&) = delete;
+    SkipList(SkipList&&) noexcept = default;
+    SkipList& operator=(SkipList&&) noexcept = default;
 
     std::size_t search(int target) const;
+
+private:
+    static constexpr std::size_t maxLevel = 16;
+
+    struct Item;
+    using List = std::forward_list<Item>;
+
+    struct Item {
+        int value;
+        std::size_t index;
+        List::iterator down;
+    };
+
+    std::vector<List> levels;
 };
 
 std::size_t skip_list_search(const std::vector<int>& data, const int& target);
+  

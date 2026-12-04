@@ -1,95 +1,97 @@
 #include "SkipList.h"
-#include "Participants.h"
+
+#include <algorithm>
+#include <iterator>
 #include <map>
-#include <iostream>
+#include <random>
+#include <utility>
 
-SkipList::Node::Node(int value, std::size_t index, int level)
-    : value(value),
-    index(index),
-    next(level, nullptr)
-{
-}
-
-SkipList::SkipList()
-    : head(std::make_unique<Node>(0, 0, maxlevel)),
-    generator(std::random_device{}()),
-    coin(0, 1)
-{
-}
 
 SkipList::SkipList(const std::vector<int>& data)
-    : SkipList()
 {
-    nodes.reserve(data.size());
-
+    std::vector<std::pair<int, std::size_t>> sorted;
+    sorted.reserve(data.size());
     for (std::size_t i = 0; i < data.size(); ++i)
     {
-        insert(data[i], i);
+        sorted.emplace_back(data[i], i);
     }
-}
+    std::sort(sorted.begin(), sorted.end()); 
 
-int SkipList::randomLevel()
-{
-    int level = 1;
+    levels.reserve(maxLevel);
+    levels.emplace_back();
 
-    while (level < maxlevel && coin(generator) == 1)
+    auto tail = levels[0].before_begin();
+    for (const auto& [value, index] : sorted)
     {
-        ++level;
+        tail = levels[0].emplace_after(tail, Item{ value, index, List::iterator{} });
     }
 
-    return level;
-}
+    std::mt19937 generator{ std::random_device{}() };
+    std::bernoulli_distribution coin(0.5);
 
-void SkipList::insert(int value, std::size_t index)
-{
-    std::array<Node*, maxlevel> update{};
-    Node* current = head.get();
-
-    for (int i = maxlevel - 1; i >= 0; --i)
+    while (levels.size() < maxLevel)
     {
-        while (current->next[i] != nullptr &&
-            current->next[i]->value < value)
+        List upper;
+        auto t = upper.before_begin();
+
+        List& lower = levels.back();
+        for (auto it = lower.begin(); it != lower.end(); ++it)
         {
-            current = current->next[i];
+            if (coin(generator))
+            {
+                t = upper.emplace_after(t, Item{ it->value, it->index, it });
+            }
         }
 
-        update[i] = current;
-    }
-
-    int level = randomLevel();
-
-    // Сначала создаём узел и отдаём владение вектору nodes.
-    // Если что-то бросит исключение здесь, список ещё не тронут.
-    auto owned = std::make_unique<Node>(value, index, level);
-    Node* newNode = owned.get();
-    nodes.push_back(std::move(owned));
-
-    // Перелинковка: дальше исключений нет
-    for (int i = 0; i < level; ++i)
-    {
-        newNode->next[i] = update[i]->next[i];
-        update[i]->next[i] = newNode;
+        if (upper.empty())
+        {
+            break;
+        }
+        levels.push_back(std::move(upper));
     }
 }
 
 std::size_t SkipList::search(int target) const
 {
-    const Node* current = head.get();
+    using ConstIt = List::const_iterator;
 
-    for (int i = maxlevel - 1; i >= 0; --i)
+    ConstIt pos;
+    bool havePos = false;
+
+    for (std::size_t l = levels.size(); l-- > 0;)
     {
-        while (current->next[i] != nullptr &&
-            current->next[i]->value < target)
+        const List& list = levels[l];
+        ConstIt it = havePos ? pos : list.cbefore_begin();
+
+        while (true)
         {
-            current = current->next[i];
+            ConstIt next = std::next(it);
+            if (next == list.cend() || next->value >= target)
+            {
+                break;
+            }
+            it = next;
         }
-    }
 
-    current = current->next[0];
+        if (l == 0)
+        {
+            ConstIt next = std::next(it);
+            if (next != list.cend() && next->value == target)
+            {
+                return next->index;
+            }
+            return NOT_FOUND;
+        }
 
-    if (current != nullptr && current->value == target)
-    {
-        return current->index;
+        if (it == list.cbefore_begin())
+        {
+            havePos = false;
+        }
+        else
+        {
+            pos = it->down;
+            havePos = true;
+        }
     }
 
     return NOT_FOUND;
@@ -100,11 +102,8 @@ std::size_t skip_list_search(const std::vector<int>& data, const int& target)
     static std::map<std::vector<int>, SkipList> cache;
 
     auto it = cache.find(data);
-
     if (it == cache.end())
     {
-        // Строим список целиком до помещения в кэш:
-        // при исключении в кэше не останется неполной записи.
         it = cache.emplace(data, SkipList(data)).first;
     }
 
