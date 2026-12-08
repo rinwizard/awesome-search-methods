@@ -1,6 +1,6 @@
-  Skip Worst (1M)     1000000     Moskovsky             skip list search           5413603100  
-  Skip Worst (1M)     1000000     Moskovsky             skip list search           1499300     
-  Skip Avg (100000)   100000      Moskovsky             skip list search           362873000   
+  Skip Worst (1M)     1000000     Moskovsky             skip list search           5763500700  
+  Skip Worst (1M)     1000000     Moskovsky             skip list search           1432900     
+  Skip Avg (100000)   100000      Moskovsky             skip list search           462910900   
   Skip Avg (100000)   100000      Moskovsky             skip list search           179700      
-  Skip Best (10000)   10000       Moskovsky             skip list search           27695900    
-  Skip Best (10000)   10000       Moskovsky             skip list search           21300       
+  Skip Best (10000)   10000       Moskovsky             skip list search           28294700    
+  Skip Best (10000)   10000       Moskovsky             skip list search           21700       

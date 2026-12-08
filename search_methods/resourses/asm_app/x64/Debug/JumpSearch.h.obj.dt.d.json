@@ -92,13 +92,18 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt_memory.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\tuple",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\xpolymorphic_allocator.h",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\stack",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\deque",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\cmath",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\algorithm",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_heap_algorithms.hpp",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_int128.hpp",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_minmax.hpp"
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_minmax.hpp",
+            "c:\\users\\rincewind\\source\\repos\\rinwizard\\awesome-search-methods\\search_methods\\participants.h",
+            "c:\\users\\rincewind\\source\\repos\\rinwizard\\awesome-search-methods\\search_methods\\skiplist.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\forward_list",
+            "c:\\users\\rincewind\\source\\repos\\rinwizard\\awesome-search-methods\\search_methods\\interpolationsearch.h",
+            "c:\\users\\rincewind\\source\\repos\\rinwizard\\awesome-search-methods\\search_methods\\ternarysearch.h",
+            "c:\\users\\rincewind\\source\\repos\\rinwizard\\awesome-search-methods\\search_methods\\hashtable.h",
+            "c:\\users\\rincewind\\source\\repos\\rinwizard\\awesome-search-methods\\search_methods\\exponential.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
